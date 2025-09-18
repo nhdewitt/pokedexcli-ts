@@ -29,6 +29,7 @@ export async function commandCatch(s: State, ...args: string[]) {
         if (successfulCatch(P.base_experience)) {
             console.log(`${pokemon} was caught!`);
             s.pokedex[pokemon] = P;
+            console.log("You may now inspect it with the inspect command.");
         } else {
             console.log(`${pokemon} escaped!`);
         }
@@ -41,9 +42,12 @@ export async function commandCatch(s: State, ...args: string[]) {
             if (successfulCatch(P.base_experience)) {
                 console.log(`${pokemon} was caught!`);
                 s.pokedex[pokemon] = P;
+                console.log("You may now inspect it with the inspect command.");
             } else {
                 console.log(`${pokemon} escaped!`);
             }
+
+            s.cache.add(url, P);
         } catch (error) {
             if ((error as Error).message === "Location not found") {
                 console.log(`Invalid Pokemon: "${pokemon}`);
